@@ -4,7 +4,7 @@ const path = require('path');
 const zlib = require('zlib');
 
 const PORT = parseInt(process.env.PORT || '8188', 10);
-const HOST = '0.0.0.0';
+const HOST = process.env.HOST || (process.env.RENDER ? '0.0.0.0' : undefined);
 const ROOT_DIR = __dirname;
 
 const MIME_TYPES = {
@@ -129,6 +129,12 @@ const server = http.createServer((req, res) => {
   }
 });
 
-server.listen(PORT, HOST, () => {
-  console.log(`[VTK Web Service] Running at http://${HOST}:${PORT}`);
-});
+function onListening() {
+  console.log(`[VTK Web Service] Running at http://${HOST || 'localhost'}:${PORT}`);
+}
+
+if (HOST) {
+  server.listen(PORT, HOST, onListening);
+} else {
+  server.listen(PORT, onListening);
+}

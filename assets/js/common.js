@@ -434,6 +434,8 @@ window.updateProfileDOM = function updateProfileDOM() {
 let customAudioInstance = null;
 let customTrackIdx = parseInt(localStorage.getItem("music_track_idx") || "0", 10);
 let musicStarting = false;
+let userManuallyPaused = false;
+let autoplayUnlockBound = false;
 
 function getMusicTracks() {
     let tracks = null;
@@ -505,7 +507,40 @@ function getAudioElement() {
     return customAudioInstance;
 }
 
-function playTrackAt(index, force) {
+function bindAutoplayGestureUnlock() {
+    if (autoplayUnlockBound) return;
+    autoplayUnlockBound = true;
+
+    const unlockEvents = ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown"];
+    const unlockHandler = (e) => {
+        if (userManuallyPaused) {
+            cleanupUnlock();
+            return;
+        }
+        // Avoid double-firing if user tapped directly on music toggle controls
+        if (e && e.target && e.target.closest && e.target.closest("#nav-music-toggle, #music-player, .skip-link")) {
+            cleanupUnlock();
+            return;
+        }
+        if (isMusicCurrentlyPlaying()) {
+            cleanupUnlock();
+            return;
+        }
+        playTrackAt(customTrackIdx, true, true);
+        setTimeout(() => {
+            if (isMusicCurrentlyPlaying()) cleanupUnlock();
+        }, 180);
+    };
+
+    function cleanupUnlock() {
+        unlockEvents.forEach(evt => document.removeEventListener(evt, unlockHandler, true));
+        autoplayUnlockBound = false;
+    }
+
+    unlockEvents.forEach(evt => document.addEventListener(evt, unlockHandler, { capture: true, passive: true }));
+}
+
+function playTrackAt(index, force, silentToast) {
     const tracks = getMusicTracks();
     if (!tracks.length) return;
 
@@ -539,21 +574,24 @@ function playTrackAt(index, force) {
     Promise.resolve(audio.play()).then(() => {
         musicStarting = false;
         localStorage.setItem("music_is_playing", "true");
-        if (window.showToast) {
-            window.showToast(_t("toastMusicPlaying", "Đang phát: ") + track.title);
-        } else if (window.FuiToast) {
-            FuiToast.success(_t("toastMusicPlaying", "Đang phát: ") + track.title, { isClose: true });
+        if (!silentToast) {
+            if (window.showToast) {
+                window.showToast(_t("toastMusicPlaying", "Đang phát: ") + track.title);
+            } else if (window.FuiToast) {
+                FuiToast.success(_t("toastMusicPlaying", "Đang phát: ") + track.title, { isClose: true });
+            }
         }
         updateMusicUI(track.title, true);
-    }).catch(err => {
+    }).catch(() => {
         musicStarting = false;
-        console.warn("Autoplay blocked, waiting for user interaction.", err);
         updateMusicUI(track.title, false);
+        // Browser requires first touch/click on fresh session -> unlock automatically on first touch
+        bindAutoplayGestureUnlock();
     });
 }
 
 function playCustomMusic() {
-    playTrackAt(customTrackIdx, false);
+    playTrackAt(customTrackIdx, false, false);
 }
 
 function checkAndHookMusic() {
@@ -562,8 +600,14 @@ function checkAndHookMusic() {
 
 function initMusicPlayer() {
     const tracks = getMusicTracks();
+    const isAdminPage = !!document.getElementById("admin-dashboard-container");
+
     if (tracks.length > 0) {
         updateMusicUI(tracks[customTrackIdx % tracks.length].title, false);
+        // Auto-start music immediately upon entering main website
+        if (!isAdminPage) {
+            playTrackAt(customTrackIdx, true, true);
+        }
     }
 
     if (window.jQuery) {
@@ -584,11 +628,13 @@ window.toggleMusic = function toggleMusic() {
     const track = tracks[customTrackIdx % tracks.length];
 
     if (!customAudioInstance || !customAudioInstance.src) {
-        playTrackAt(customTrackIdx, true);
+        userManuallyPaused = false;
+        playTrackAt(customTrackIdx, true, false);
         return;
     }
     if (customAudioInstance.paused) {
         if (musicStarting) return;
+        userManuallyPaused = false;
         musicStarting = true;
         Promise.resolve(customAudioInstance.play()).then(() => {
             musicStarting = false;
@@ -599,6 +645,7 @@ window.toggleMusic = function toggleMusic() {
             updateMusicUI(track.title, false);
         });
     } else {
+        userManuallyPaused = true;
         customAudioInstance.pause();
         localStorage.setItem("music_is_playing", "false");
         updateMusicUI(track.title, false);

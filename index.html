@@ -2510,18 +2510,282 @@
       opacity: 1;
     }
 
-    @media (max-width: 560px) {
+    /* ============================================================
+       MOBILE BOTTOM GLASS NAVIGATION DOCK + FULL MOBILE UX POLISH
+       ============================================================ */
+    .mobile-bottom-dock {
+      display: none;
+    }
+
+    #gioi-thieu, #dich-vu, #goc-ca-nhan, #ket-noi {
+      scroll-margin-top: 4.8rem;
+    }
+
+    @media (max-width: 1020px) {
+      .reveal-up {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .mobile-bottom-dock {
+        position: fixed;
+        bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(440px, calc(100% - 1.4rem));
+        z-index: 96;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.25rem;
+        padding: 0.36rem;
+        border-radius: 999px;
+        background: var(--bg-header);
+        backdrop-filter: blur(24px) saturate(150%);
+        -webkit-backdrop-filter: blur(24px) saturate(150%);
+        border: 1px solid var(--line-strong);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.08) inset,
+          0 18px 40px -10px rgba(0, 0, 0, 0.65);
+      }
+
+      .mob-dock-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.14rem;
+        padding: 0.42rem 0.2rem;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--muted);
+        font-size: 0.66rem;
+        font-weight: 700;
+        line-height: 1.15;
+        transition: all 0.22s var(--ease);
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .mob-dock-link i {
+        font-size: 1.08rem;
+      }
+
+      .mob-dock-link.active {
+        background: var(--accent-grad);
+        color: var(--gold-ink);
+        box-shadow: 0 4px 14px -4px rgba(226, 192, 132, 0.45);
+      }
+
+      .footer {
+        padding-bottom: calc(5.8rem + env(safe-area-inset-bottom, 0px));
+      }
+
+      .toast {
+        bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .youth-header {
+        top: 10px;
+        width: calc(100% - 1rem);
+        padding: 0.42rem 0.48rem 0.42rem 0.78rem;
+        gap: 0.4rem;
+      }
+      .header-meta { gap: 0.32rem; }
+      .icon-circle-btn { width: 32px; height: 32px; font-size: 0.9rem; }
+      .nav-audio-btn { padding: 0.4rem 0.58rem; }
+
       .spatial-main { padding: 0 1rem; }
-      .hello-pill { font-size: 0.74rem; padding: 0.38rem 0.8rem; border-radius: 18px; }
-      .hero-cta-group { gap: 0.55rem; }
-      .hero-cta-group .btn-primary-youth { width: 100%; }
-      .hero-cta-group .btn-glass-youth { flex: 1 1 calc(50% - 0.3rem); padding: 0.78rem 0.85rem; font-size: 0.82rem; }
-      .bank-card { padding: 1.45rem 1.2rem; }
-      .card-num-text { font-size: 1.08rem; }
-      .id-card-3d { padding: 1.25rem 1.05rem; }
-      .hero-stats-bar { gap: 0.5rem; }
-      .stat-val { font-size: 1.08rem; }
-      .stat-label { font-size: 0.71rem; }
+
+      /* Hero mobile ergonomics */
+      .hero-section {
+        padding: 5.3rem 0 2rem;
+        gap: 1.9rem;
+      }
+      .hero-left::before {
+        font-size: 5.4rem;
+        top: -1.4rem;
+        left: -0.2rem;
+      }
+      .hello-pill {
+        font-size: 0.72rem;
+        padding: 0.36rem 0.78rem;
+        border-radius: 99px;
+        margin-bottom: 0.85rem;
+      }
+      .ed-name-top { font-size: 0.98rem; }
+      .ed-name-bottom { font-size: clamp(2.05rem, 8.8vw, 2.75rem); }
+
+      /* Prevent layout shift when typewriter types/deletes on mobile */
+      .role-typewriter-row {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        padding: 0.38rem 0.75rem;
+        font-size: 0.73rem;
+        margin-bottom: 0.95rem;
+      }
+      #role-typewriter-text {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .profile-bio {
+        font-size: 0.93rem;
+        line-height: 1.66;
+        margin-bottom: 1.1rem;
+      }
+      .vibe-tags { gap: 0.4rem; margin-bottom: 1.35rem; }
+      .vibe-tag { font-size: 0.74rem; padding: 0.34rem 0.74rem; }
+
+      .hero-cta-group { gap: 0.55rem; margin-bottom: 1.55rem; }
+      .hero-cta-group .btn-primary-youth {
+        width: 100%;
+        padding: 0.85rem 1.2rem;
+        font-size: 0.88rem;
+      }
+      .hero-cta-group .btn-glass-youth {
+        flex: 1 1 calc(50% - 0.3rem);
+        padding: 0.76rem 0.75rem;
+        font-size: 0.8rem;
+      }
+
+      .hero-stats-bar {
+        gap: 0.5rem;
+        padding-top: 1.15rem;
+      }
+      .stat-val { font-size: 1.12rem; }
+      .stat-label { font-size: 0.69rem; line-height: 1.35; }
+
+      /* 3D Pass mobile polish */
+      .hero-3d-stage { padding: 0.25rem 0; }
+      .id-card-3d {
+        padding: 1.25rem 1.1rem 1.15rem;
+        border-radius: 24px;
+        transform: none !important;
+      }
+      .avatar-bubble { width: 62px; height: 62px; }
+      .id-card-name-text { font-size: 1.16rem; }
+      .pass-tech-strip { gap: 0.3rem; }
+      .pass-tech-pill { font-size: 0.62rem; padding: 0.2rem 0.48rem; }
+      .vinyl-dock { padding: 0.68rem 0.8rem; gap: 0.68rem; transform: none; }
+      .vinyl-dock:hover { transform: none; }
+      .vinyl-disc { width: 40px; height: 40px; }
+      .music-title { font-size: 0.82rem; }
+
+      /* Marquee & Sections spacing */
+      .marquee-wrap { margin: 0.25rem 0 2.4rem; padding: 0.75rem 0; }
+      .services-section,
+      .vibe-section { padding: 2.6rem 0; }
+      .connect-section { padding: 2.6rem 0 3rem; gap: 2.4rem; }
+      .section-head { margin-bottom: 1.65rem; }
+      .youth-heading { font-size: clamp(1.55rem, 6.6vw, 2rem); }
+      .section-sub { font-size: 0.9rem; }
+
+      /* Service Bento cards mobile ergonomics */
+      .services-bento-grid { gap: 1.1rem; margin-bottom: 1.8rem; }
+      .service-card { padding: 1.45rem 1.25rem; border-radius: 20px; gap: 1.15rem; }
+      .srv-title { font-size: 1.15rem; }
+      .srv-desc { font-size: 0.86rem; margin-bottom: 0.95rem; padding-bottom: 0.9rem; }
+      .srv-feature-list li { font-size: 0.83rem; }
+      .srv-action-btn {
+        width: 100%;
+        justify-content: center;
+        padding: 0.78rem 1rem;
+        font-size: 0.84rem;
+      }
+      .service-card[data-watermark]::after {
+        font-size: 3.1rem;
+        bottom: 4.1rem;
+        right: 1rem;
+      }
+
+      /* 2x2 compact Workflow Grid on phones */
+      .workflow-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+      }
+      .workflow-step {
+        padding: 1.05rem 0.92rem;
+        border-radius: 16px;
+      }
+      .wf-title { font-size: 0.94rem; }
+      .wf-desc { font-size: 0.76rem; line-height: 1.48; }
+
+      /* Signature Banner */
+      .signature-cta-banner {
+        margin-top: 1.6rem;
+        padding: 1.45rem 1.25rem;
+        border-radius: 22px;
+      }
+      .sig-banner-title { font-size: 1.28rem; }
+      .sig-banner-sub { font-size: 0.84rem; }
+
+      /* Lifestyle 3D Cards */
+      .spatial-cards-grid { gap: 1rem; }
+      .tilt-card-3d { padding: 1.4rem 1.25rem; border-radius: 20px; transform: none !important; }
+
+      /* Social & Bank / Crypto Cards */
+      .editorial-link-row {
+        grid-template-columns: 40px 1fr 22px;
+        gap: 0.72rem;
+        padding: 0.9rem 1rem;
+        border-radius: 18px;
+      }
+      .ed-row-num { width: 38px; height: 38px; font-size: 1.12rem; }
+      .ed-row-title { font-size: 0.96rem; }
+      .ed-row-meta { font-size: 0.73rem; }
+
+      .bank-card {
+        max-width: 100%;
+        padding: 1.35rem 1.15rem;
+        border-radius: 20px;
+        transform: none !important;
+      }
+      .bank-name { font-size: 1.2rem; }
+      .card-num-text { font-size: 1.14rem; letter-spacing: 0.08em; }
+      .crypto-addr-box { font-size: 0.74rem; padding: 0.65rem 0.75rem; }
+      .crypto-footer-row { flex-direction: column; align-items: stretch; gap: 0.65rem; }
+      .crypto-warn-note { flex: none; }
+      .crypto-btn-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+      .crypto-btn-group .copy-btn,
+      .crypto-btn-group .qr-inline-btn { justify-content: center; padding: 0.58rem 0.75rem; }
+
+      /* Modal & Toast fit cleanly on small phone screens */
+      .modal-content {
+        width: calc(100% - 1.5rem);
+        max-height: 88dvh;
+        overflow-y: auto;
+        padding: 1.6rem 1.2rem 1.35rem;
+        border-radius: 22px;
+      }
+      .qr-image-display { max-width: 210px; margin: 0.85rem auto; padding: 10px; }
+      .qr-image-display img { max-height: 215px; }
+
+      .toast {
+        left: 1rem;
+        right: 1rem;
+        justify-content: center;
+        font-size: 0.8rem;
+        padding: 0.72rem 1rem;
+      }
+
+      .footer {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding-top: 1.5rem;
+        gap: 0.75rem;
+      }
+      .footer-links { justify-content: center; gap: 1rem; }
+    }
+
+    @media (max-width: 355px) {
+      .workflow-grid { grid-template-columns: 1fr; }
+      .logo-text { font-size: 0.8rem; }
+      .lang-btn { padding: 0.24rem 0.38rem; font-size: 0.66rem; }
     }
   </style>
 </head>
@@ -2996,6 +3260,26 @@
     </div>
   </footer>
 
+  <!-- Mobile Bottom Glass App Dock -->
+  <nav class="mobile-bottom-dock" aria-label="Mobile Navigation">
+    <a href="#gioi-thieu" class="mob-dock-link active" data-sec="gioi-thieu">
+      <i class="ri-home-5-fill"></i>
+      <span data-i18n="mobNavHome">Trang đầu</span>
+    </a>
+    <a href="#dich-vu" class="mob-dock-link" data-sec="dich-vu">
+      <i class="ri-vip-diamond-fill"></i>
+      <span data-i18n="mobNavServices">Dịch vụ</span>
+    </a>
+    <a href="#goc-ca-nhan" class="mob-dock-link" data-sec="goc-ca-nhan">
+      <i class="ri-sparkling-2-fill"></i>
+      <span data-i18n="mobNavVibe">Cá nhân</span>
+    </a>
+    <a href="#ket-noi" class="mob-dock-link" data-sec="ket-noi">
+      <i class="ri-wallet-3-fill"></i>
+      <span data-i18n="mobNavPay">Thanh toán</span>
+    </a>
+  </nav>
+
   <!-- Dual Payment Modal: VietQR & USDT (BEP20) -->
   <div class="modal" id="qr-modal" onclick="if(event.target===this) toggleModal(false)">
     <div class="modal-content" style="max-width: 410px;">
@@ -3056,9 +3340,9 @@
   <script src="./assets/js/libs/jquery-3.7.1.min.js"></script>
   <script src="./assets/js/libs/fuiToast.min.js"></script>
   <script src="./assets/js/libs/fancybox.umd.js"></script>
-  <script src="./assets/js/i18n.js?v=10.4"></script>
-  <script src="./assets/js/common.js?v=10.4"></script>
-  <script src="./assets/js/cursor-magic.js?v=10.4"></script>
+  <script src="./assets/js/i18n.js?v=10.6"></script>
+  <script src="./assets/js/common.js?v=10.6"></script>
+  <script src="./assets/js/cursor-magic.js?v=10.6"></script>
 
   <script>
     window.VTK_3D_ENGINE = true;
@@ -3203,21 +3487,65 @@
         return;
       }
 
-      var navLinks = document.querySelectorAll('.chapter-link[data-sec]');
-      var navIO = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var id = e.target.id;
-          navLinks.forEach(function (l) {
-            l.classList.toggle('active', l.getAttribute('data-sec') === id);
-          });
-        });
-      }, { threshold: 0.28 });
+      var navLinks = document.querySelectorAll('.chapter-link[data-sec], .mob-dock-link[data-sec]');
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('.reveal-up'));
+      var secIds = ['gioi-thieu', 'dich-vu', 'goc-ca-nhan', 'ket-noi'];
+      var secEls = secIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+      var spyTicking = false;
 
-      ['gioi-thieu', 'dich-vu', 'goc-ca-nhan', 'ket-noi'].forEach(function (id) {
-        var el = document.getElementById(id);
-        if (el) navIO.observe(el);
+      function revealVisible() {
+        var viewBottom = window.innerHeight * 0.96;
+        for (var i = 0; i < revealEls.length; i++) {
+          var el = revealEls[i];
+          if (!el.classList.contains('in-view')) {
+            var rect = el.getBoundingClientRect();
+            if (rect.top < viewBottom && rect.bottom > 0) {
+              el.classList.add('in-view');
+            }
+          }
+        }
+      }
+
+      function syncActiveNav() {
+        spyTicking = false;
+        revealVisible();
+        if (!secEls.length) return;
+        var activeId = secEls[0].id;
+        var triggerY = window.innerHeight * 0.38;
+
+        for (var i = 0; i < secEls.length; i++) {
+          if (secEls[i].getBoundingClientRect().top <= triggerY) {
+            activeId = secEls[i].id;
+          }
+        }
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 36) {
+          activeId = secEls[secEls.length - 1].id;
+        }
+        navLinks.forEach(function (l) {
+          l.classList.toggle('active', l.getAttribute('data-sec') === activeId);
+        });
+      }
+
+      navLinks.forEach(function (link) {
+        link.addEventListener('click', function () {
+          var targetId = link.getAttribute('data-sec');
+          revealEls.forEach(function (el) { el.classList.add('in-view'); });
+          if (targetId) {
+            navLinks.forEach(function (l) {
+              l.classList.toggle('active', l.getAttribute('data-sec') === targetId);
+            });
+          }
+          setTimeout(syncActiveNav, 450);
+        });
       });
+
+      window.addEventListener('scroll', function () {
+        if (!spyTicking) {
+          spyTicking = true;
+          requestAnimationFrame(syncActiveNav);
+        }
+      }, { passive: true });
+      window.addEventListener('hashchange', syncActiveNav);
 
       var revealIO = new IntersectionObserver(function (entries) {
         entries.forEach(function (e) {
@@ -3226,11 +3554,12 @@
             revealIO.unobserve(e.target);
           }
         });
-      }, { threshold: 0.12 });
+      }, { threshold: 0.01 });
 
-      document.querySelectorAll('.reveal-up').forEach(function (el) {
+      revealEls.forEach(function (el) {
         revealIO.observe(el);
       });
+      syncActiveNav();
     })();
 
     /* ==== Interactive 3D Spatial Tilt & Warm Gold Spotlight Tracking ==== */
