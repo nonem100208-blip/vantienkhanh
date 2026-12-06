@@ -14,6 +14,18 @@ const DEFAULT_SOCIALS = [
         name: "Facebook",
         icon: "ri-facebook-circle-fill",
         url: "https://www.facebook.com/khanhtinevna008"
+    },
+    {
+        id: "soc-3",
+        name: "TikTok (@vkhanhday123)",
+        icon: "ri-tiktok-fill",
+        url: "https://www.tiktok.com/@vkhanhday123"
+    },
+    {
+        id: "soc-4",
+        name: "Locket",
+        icon: "ri-heart-3-fill",
+        url: "https://locket.cam/khanhtinevna008"
     }
 ];
 
@@ -109,6 +121,38 @@ if (!localStorage.getItem("vtk_studio_v5")) {
 
 if (!localStorage.getItem("profile_socials") || localStorage.getItem("profile_socials").includes("My Github")) {
     localStorage.setItem("profile_socials", JSON.stringify(DEFAULT_SOCIALS));
+}
+
+// Auto-upgrade existing browsers to include TikTok & Locket without overwriting custom socials
+if (!localStorage.getItem("vtk_socials_v6")) {
+    try {
+        const currentSocs = JSON.parse(localStorage.getItem("profile_socials")) || [];
+        let updated = false;
+        if (!currentSocs.some(s => (s.url || "").toLowerCase().includes("tiktok.com"))) {
+            currentSocs.push({
+                id: "soc-3",
+                name: "TikTok (@vkhanhday123)",
+                icon: "ri-tiktok-fill",
+                url: "https://www.tiktok.com/@vkhanhday123"
+            });
+            updated = true;
+        }
+        if (!currentSocs.some(s => (s.url || "").toLowerCase().includes("locket.cam"))) {
+            currentSocs.push({
+                id: "soc-4",
+                name: "Locket",
+                icon: "ri-heart-3-fill",
+                url: "https://locket.cam/khanhtinevna008"
+            });
+            updated = true;
+        }
+        if (updated) {
+            localStorage.setItem("profile_socials", JSON.stringify(currentSocs));
+        }
+    } catch (e) {
+        localStorage.setItem("profile_socials", JSON.stringify(DEFAULT_SOCIALS));
+    }
+    localStorage.setItem("vtk_socials_v6", "1");
 }
 if (!localStorage.getItem("payment_accounts")) {
     localStorage.setItem("payment_accounts", JSON.stringify(DEFAULT_PAYMENTS));
@@ -208,19 +252,25 @@ window.updateProfileDOM = function updateProfileDOM() {
     if (editorialSocialList) {
         editorialSocialList.innerHTML = "";
         socials.forEach((soc) => {
-            const prettyUrl = soc.url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+            const rawUrl = (soc.url || "").trim();
+            const safeHref = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+            const prettyUrl = safeHref.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
             const iconClass = soc.icon || "ri-links-line";
-            const lowerUrl = soc.url.toLowerCase();
+            const lowerUrl = safeHref.toLowerCase();
             let subNote = prettyUrl;
             if (lowerUrl.includes("t.me")) {
                 subNote = `${prettyUrl} · ${_t("tgQuickNote", "Trao đổi nhanh nhất")}`;
             } else if (lowerUrl.includes("facebook.com")) {
                 subNote = `${prettyUrl} · ${_t("fbQuickNote", "Trang cá nhân chính chủ")}`;
+            } else if (lowerUrl.includes("tiktok.com")) {
+                subNote = `${prettyUrl} · ${_t("tiktokQuickNote", "Kênh TikTok chính chủ")}`;
+            } else if (lowerUrl.includes("locket.cam")) {
+                subNote = `${prettyUrl} · ${_t("locketQuickNote", "Kết bạn Locket · Khoảnh khắc đời thường")}`;
             }
 
             const a = document.createElement("a");
             a.className = "editorial-link-row";
-            a.href = soc.url;
+            a.href = safeHref;
             a.target = "_blank";
             a.rel = "noopener noreferrer";
             a.innerHTML = `

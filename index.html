@@ -1125,8 +1125,8 @@
       position: relative;
       z-index: 2;
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 0.55rem;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.45rem;
       margin-bottom: 1.1rem;
       transform: translateZ(32px);
     }
@@ -1137,13 +1137,13 @@
       align-items: center;
       justify-content: center;
       gap: 0.22rem;
-      padding: 0.64rem 0.4rem;
+      padding: 0.6rem 0.32rem;
       border-radius: 14px;
       background: var(--bg-elevated);
       border: 1px solid var(--line);
       text-decoration: none;
       color: var(--ink);
-      font-size: 0.73rem;
+      font-size: 0.7rem;
       font-weight: 700;
       cursor: pointer;
       transition: transform 0.22s var(--spring), border-color 0.2s ease, color 0.2s ease;
@@ -2784,6 +2784,7 @@
 
     @media (max-width: 355px) {
       .workflow-grid { grid-template-columns: 1fr; }
+      .pass-quick-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .logo-text { font-size: 0.8rem; }
       .lang-btn { padding: 0.24rem 0.38rem; font-size: 0.66rem; }
     }
@@ -2953,10 +2954,14 @@
               <i class="ri-facebook-circle-fill"></i>
               <span data-i18n="passChipFb">Facebook</span>
             </a>
-            <button type="button" class="pass-chip" onclick="toggleModal(true)">
-              <i class="ri-qr-code-line"></i>
-              <span data-i18n="passChipQr">VietQR</span>
-            </button>
+            <a href="https://www.tiktok.com/@vkhanhday123" target="_blank" rel="noopener noreferrer" class="pass-chip">
+              <i class="ri-tiktok-fill"></i>
+              <span data-i18n="passChipTiktok">TikTok</span>
+            </a>
+            <a href="https://locket.cam/khanhtinevna008" target="_blank" rel="noopener noreferrer" class="pass-chip">
+              <i class="ri-heart-3-fill"></i>
+              <span data-i18n="passChipLocket">Locket</span>
+            </a>
           </div>
 
           <div id="music-player" class="vinyl-dock music-widget paused">
@@ -3257,6 +3262,8 @@
       <a href="#dich-vu" class="footer-link" data-i18n="footerServices">Dịch vụ Tool/Bot</a>
       <a href="https://t.me/iamkyto" target="_blank" rel="noopener noreferrer" class="footer-link">Telegram</a>
       <a href="https://www.facebook.com/khanhtinevna008" target="_blank" rel="noopener noreferrer" class="footer-link">Facebook</a>
+      <a href="https://www.tiktok.com/@vkhanhday123" target="_blank" rel="noopener noreferrer" class="footer-link">TikTok</a>
+      <a href="https://locket.cam/khanhtinevna008" target="_blank" rel="noopener noreferrer" class="footer-link">Locket</a>
     </div>
   </footer>
 
@@ -3340,9 +3347,9 @@
   <script src="./assets/js/libs/jquery-3.7.1.min.js"></script>
   <script src="./assets/js/libs/fuiToast.min.js"></script>
   <script src="./assets/js/libs/fancybox.umd.js"></script>
-  <script src="./assets/js/i18n.js?v=10.6"></script>
-  <script src="./assets/js/common.js?v=10.6"></script>
-  <script src="./assets/js/cursor-magic.js?v=10.6"></script>
+  <script src="./assets/js/i18n.js?v=10.8"></script>
+  <script src="./assets/js/common.js?v=10.8"></script>
+  <script src="./assets/js/cursor-magic.js?v=10.8"></script>
 
   <script>
     window.VTK_3D_ENGINE = true;
