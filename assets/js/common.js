@@ -268,15 +268,19 @@ window.updateProfileDOM = function updateProfileDOM() {
                 subNote = `${prettyUrl} · ${_t("locketQuickNote", "Kết bạn Locket · Khoảnh khắc đời thường")}`;
             }
 
+            const isPrimaryTg = lowerUrl.includes("t.me");
             const a = document.createElement("a");
-            a.className = "editorial-link-row";
+            a.className = `editorial-link-row spotlight-card${isPrimaryTg ? " featured-social-row" : ""}`;
             a.href = safeHref;
             a.target = "_blank";
             a.rel = "noopener noreferrer";
             a.innerHTML = `
                 <span class="ed-row-num"><i class="${iconClass}"></i></span>
                 <span class="ed-row-body">
-                    <span class="ed-row-title">${soc.name}</span>
+                    <span class="ed-row-title-wrap">
+                        <span class="ed-row-title">${soc.name}</span>
+                        ${isPrimaryTg ? `<span class="ed-live-pill"><span class="ed-live-dot"></span>${_t("tgLivePill", "NHANH NHẤT")}</span>` : ""}
+                    </span>
                     <span class="ed-row-meta">${subNote}</span>
                 </span>
                 <span class="ed-row-arrow"><i class="ri-arrow-right-up-line"></i></span>
@@ -293,6 +297,10 @@ window.updateProfileDOM = function updateProfileDOM() {
         const buildBankCards = () => {
             const cards = [];
             payments.forEach(pay => {
+                const rawAcc = String(pay.accountNumber || "").trim();
+                const formattedAcc = rawAcc.length === 10
+                    ? `${rawAcc.slice(0, 4)} ${rawAcc.slice(4, 7)} ${rawAcc.slice(7)}`
+                    : rawAcc.replace(/(\d{4})(?=\d)/g, "$1 ");
                 const bankCard = document.createElement("div");
                 bankCard.className = "bank-card";
                 bankCard.innerHTML = `
@@ -301,18 +309,18 @@ window.updateProfileDOM = function updateProfileDOM() {
                         <div class="bank-tier-label">${_t("bankTierLabel", "THẺ THANH TOÁN CHÍNH CHỦ")}</div>
                         <span class="bank-name">${pay.bankName}</span>
                       </div>
-                      <i class="ri-bank-card-2-line bank-logo"></i>
+                      <span class="card-holo-seal"><i class="ri-vip-crown-2-fill"></i> VTK</span>
                     </div>
                     <div class="bank-chip-row">
                       <div class="emv-chip"><span></span></div>
                       <div class="bank-contactless">
-                        <span>VIETQR</span>
+                        <span>VIETQR · NAPAS 247</span>
                         <i class="ri-wifi-line nfc-icon"></i>
                       </div>
                     </div>
                     <div class="bank-number">
-                      <span class="card-num-text">${pay.accountNumber}</span>
-                      <button type="button" class="copy-btn" onclick="copyCardNumText(this, '${pay.accountNumber}')">
+                      <span class="card-num-text">${formattedAcc}</span>
+                      <button type="button" class="copy-btn" onclick="copyCardNumText(this, '${rawAcc}')">
                         <i class="ri-file-copy-line"></i> ${_t("bankCopyBtn", "Chép STK")}
                       </button>
                     </div>
