@@ -247,6 +247,23 @@ window.updateProfileDOM = function updateProfileDOM() {
         footerTextEl.innerHTML = `&copy; ${new Date().getFullYear()} <strong>${footerText}</strong> · ${_t("footerCopyright", "Thiết kế Tool & Bot theo yêu cầu · Góc nhỏ cá nhân.")}`;
     }
 
+    // Official full-colour brand SVG marks (tasteskill Rule 7 — zero CDN dependency, zero violet)
+    function getOfficialBrandMark(lowerUrl, fallbackIcon) {
+        if (lowerUrl.includes("t.me")) {
+            return `<svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#24A1DE"/><path fill="#fff" d="M17.2 7.4L5.9 11.8c-.77.31-.76.74-.14.93l2.9.9 6.72-4.24c.32-.2.61-.09.37.13l-5.44 4.91-.2 2.98c.3 0 .43-.14.6-.3l1.42-1.38 2.95 2.18c.54.3.93.15 1.07-.5l1.93-9.1c.2-.79-.3-1.15-.88-.91z"/></svg>`;
+        }
+        if (lowerUrl.includes("facebook.com")) {
+            return `<svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M15.36 15.2l.48-3.15h-3.02v-2.04c0-.86.42-1.7 1.78-1.7h1.38V5.63s-1.25-.21-2.44-.21c-2.5 0-4.13 1.51-4.13 4.25v2.38H6.64v3.15h2.77v7.62a11.1 11.1 0 003.41 0V15.2h2.54z"/></svg>`;
+        }
+        if (lowerUrl.includes("tiktok.com")) {
+            return `<svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" rx="6.5" fill="#111214" stroke="rgba(255,255,255,0.12)"/><path fill="#25F4EE" d="M15.8 6.4h-2.1v8.05a1.95 1.95 0 11-1.4-1.87v-2.12a4.05 4.05 0 103.5 3.99V9.98c.82.58 1.82.92 2.9.92V8.83a2.96 2.96 0 01-2.9-2.43z" transform="translate(-0.45,-0.35)"/><path fill="#FE2C55" d="M15.8 6.4h-2.1v8.05a1.95 1.95 0 11-1.4-1.87v-2.12a4.05 4.05 0 103.5 3.99V9.98c.82.58 1.82.92 2.9.92V8.83a2.96 2.96 0 01-2.9-2.43z" transform="translate(0.45,0.35)"/><path fill="#fff" d="M15.8 6.4h-2.1v8.05a1.95 1.95 0 11-1.4-1.87v-2.12a4.05 4.05 0 103.5 3.99V9.98c.82.58 1.82.92 2.9.92V8.83a2.96 2.96 0 01-2.9-2.43z"/></svg>`;
+        }
+        if (lowerUrl.includes("locket.cam")) {
+            return `<svg class="brand-svg" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="#F5B82E"/><path fill="#171512" d="M12 17.65l-1.08-.98C7.1 13.2 4.6 10.94 4.6 8.15A3.95 3.95 0 018.58 4.2c1.26 0 2.47.59 3.42 1.52A4.68 4.68 0 0115.42 4.2a3.95 3.95 0 013.98 3.95c0 2.79-2.5 5.05-6.32 8.52L12 17.65z" transform="translate(0,1.2) scale(0.92)" transform-origin="12 12"/></svg>`;
+        }
+        return `<i class="${fallbackIcon}"></i>`;
+    }
+
     // Editorial Social Rows
     const editorialSocialList = document.getElementById("editorial-social-list");
     if (editorialSocialList) {
@@ -275,7 +292,7 @@ window.updateProfileDOM = function updateProfileDOM() {
             a.target = "_blank";
             a.rel = "noopener noreferrer";
             a.innerHTML = `
-                <span class="ed-row-num"><i class="${iconClass}"></i></span>
+                <span class="ed-row-num ed-brand-tile">${getOfficialBrandMark(lowerUrl, iconClass)}</span>
                 <span class="ed-row-body">
                     <span class="ed-row-title-wrap">
                         <span class="ed-row-title">${soc.name}</span>
@@ -356,12 +373,14 @@ window.updateProfileDOM = function updateProfileDOM() {
                       <span class="crypto-net-badge"><span class="net-dot"></span> ${_t("usdtNetworkBadge", "BEP20 · BSC")}</span>
                     </div>
                   </div>
-                  <i class="ri-copper-coin-fill bank-logo"></i>
+                  <span class="usdt-brand-badge" aria-hidden="true">
+                    <svg class="brand-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#26A17B"/><path fill="#fff" d="M13.34 10.45V8.87h3.62V6.46H7.04v2.41h3.62v1.58c-2.94.14-5.15.72-5.15 1.42s2.21 1.28 5.15 1.42v5.08h2.68v-5.08c2.93-.14 5.14-.72 5.14-1.42s-2.21-1.28-5.14-1.42zm-1.34 2.41c-2.73 0-4.62-.43-4.62-.99 0-.47 1.54-.86 3.62-.96v1.54c.32.02.66.03 1 .03s.68-.01 1-.03v-1.54c2.08.1 3.62.49 3.62.96 0 .56-1.89.99-4.62.99z"/></svg>
+                  </span>
                 </div>
 
                 <div class="crypto-addr-section">
                   <div class="bank-holder-caption">${_t("usdtAddrCaption", "ĐỊA CHỈ VÍ USDT (MẠNG BEP20 / BNB SMART CHAIN)")}</div>
-                  <div class="crypto-addr-box" onclick="copyUsdtAddress()" title="Click to copy">
+                  <div class="crypto-addr-box" onclick="copyUsdtAddress(this)" title="Click to copy">
                     <span class="addr-hi">${prefix}</span><span class="addr-mid">${middle}</span><span class="addr-hi">${suffix}</span>
                   </div>
                 </div>
@@ -372,7 +391,7 @@ window.updateProfileDOM = function updateProfileDOM() {
                     <span>${_t("usdtWarning", "Chỉ gửi USDT đúng mạng BEP20 (BNB Smart Chain)")}</span>
                   </div>
                   <div class="crypto-btn-group">
-                    <button type="button" class="copy-btn" onclick="copyUsdtAddress()">
+                    <button type="button" class="copy-btn" onclick="copyUsdtAddress(this)">
                       <i class="ri-file-copy-line"></i> ${_t("usdtCopyBtn", "Chép Ví")}
                     </button>
                     <button type="button" class="qr-inline-btn" onclick="openUsdtModal()">
@@ -722,7 +741,26 @@ window.nextCustomTrack = function (evt) {
     playTrackAt((customTrackIdx + 1) % tracks.length, true);
 };
 
+function flashCopyButtonGlyph(btn) {
+    if (!btn || !btn.querySelector) return;
+    const icon = btn.querySelector("i");
+    if (!icon) return;
+    if (!icon.dataset.origClass) {
+        icon.dataset.origClass = icon.className;
+    }
+    icon.className = "ri-check-line";
+    btn.classList.add("is-copied");
+    clearTimeout(btn._copyResetTimer);
+    btn._copyResetTimer = setTimeout(() => {
+        icon.className = icon.dataset.origClass || "ri-file-copy-line";
+        btn.classList.remove("is-copied");
+    }, 1750);
+}
+
+window.flashCopyButtonGlyph = flashCopyButtonGlyph;
+
 window.copyCardNumText = function (btn, text) {
+    flashCopyButtonGlyph(btn);
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
             if (window.showToast) {
@@ -732,7 +770,8 @@ window.copyCardNumText = function (btn, text) {
     }
 };
 
-window.copyUsdtAddress = function () {
+window.copyUsdtAddress = function (btn) {
+    flashCopyButtonGlyph(btn);
     const addr = DEFAULT_CRYPTO_USDT.address;
     if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(addr).then(() => {
