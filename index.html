@@ -969,14 +969,7 @@
       background: var(--bg-elevated);
       border: 1px solid var(--line);
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
-    }
-
-    @media (hover: hover) and (pointer: fine) {
-      .stat-item:hover {
-        transform: translateY(-2px);
-        border-color: var(--line-hover);
-      }
+      transition: border-color 180ms var(--ease);
     }
 
     .stat-val {
@@ -1643,7 +1636,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1.25rem;
-      transition: transform 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
     }
 
     .service-card[data-watermark]::after {
@@ -1690,7 +1683,6 @@
 
     @media (hover: hover) and (pointer: fine) {
       .service-card:hover {
-        transform: translateY(-2px);
         border-color: var(--line-hover);
         box-shadow:
           0 1px 0 rgba(255, 255, 255, 0.08) inset,
@@ -2239,7 +2231,7 @@
       background: var(--bg-card);
       border: 1px solid var(--line);
       box-shadow: 0 1px 0 rgba(255, 255, 255, 0.05) inset;
-      transition: border-color 180ms var(--ease), transform 180ms var(--ease);
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
     }
 
     .workflow-step::before {
@@ -2257,7 +2249,6 @@
     @media (hover: hover) and (pointer: fine) {
       .workflow-step:hover {
         border-color: var(--line-hover);
-        transform: translateY(-2px);
       }
     }
 
@@ -2458,13 +2449,41 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+    }
+
+    .tilt-card-3d::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        circle 240px at var(--gx, 50%) var(--gy, 25%),
+        rgba(246, 231, 200, 0.14),
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 220ms ease;
+      pointer-events: none;
+    }
+
+    html[data-theme="light"] .tilt-card-3d::after {
+      background: radial-gradient(
+        circle 240px at var(--gx, 50%) var(--gy, 25%),
+        rgba(184, 137, 64, 0.13),
+        transparent 70%
+      );
     }
 
     @media (hover: hover) and (pointer: fine) {
       .tilt-card-3d:hover {
-        transform: translateY(-2px);
         border-color: var(--line-hover);
+        box-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.08) inset,
+          0 20px 38px -18px rgba(0, 0, 0, 0.45);
+      }
+      .tilt-card-3d:hover::after {
+        opacity: 1;
       }
     }
 
@@ -2689,12 +2708,11 @@
       text-decoration: none;
       color: var(--ink);
       cursor: pointer;
-      transition: transform 180ms var(--ease), border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
     }
 
     @media (hover: hover) and (pointer: fine) {
       .editorial-link-row:hover {
-        transform: translateY(-2px);
         border-color: var(--line-hover);
         box-shadow: 0 16px 32px -18px rgba(0, 0, 0, 0.45);
       }
@@ -2831,13 +2849,12 @@
       box-shadow:
         0 1px 0 rgba(255, 255, 255, 0.18) inset,
         0 24px 48px -18px rgba(0, 0, 0, 0.52);
-      transition: transform 180ms var(--ease), border-color 180ms var(--ease);
+      transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
       max-width: 100%;
     }
 
     @media (hover: hover) and (pointer: fine) {
       .bank-card:hover {
-        transform: translateY(-2px);
         border-color: rgba(226, 192, 132, 0.55);
       }
     }
@@ -3335,6 +3352,37 @@
     .toast.active {
       transform: translateY(0);
       opacity: 1;
+    }
+
+    /* ============================================================
+       GENTLE 3D HOVER TILT ENGINE (POINTER DEVICES ONLY)
+       ============================================================ */
+    @media (hover: hover) and (pointer: fine) {
+      .stat-item,
+      .id-card-3d,
+      .service-card,
+      .workflow-step,
+      .tilt-card-3d,
+      .editorial-link-row,
+      .bank-card {
+        transform: perspective(1150px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--lift, 0px));
+        transition: border-color 180ms var(--ease), box-shadow 180ms var(--ease);
+        will-change: transform;
+      }
+
+      .id-card-3d,
+      .tilt-card-3d,
+      .bank-card {
+        transform-style: preserve-3d;
+      }
+
+      .stat-item:hover {
+        border-color: var(--line-hover);
+      }
+
+      .id-card-3d:hover {
+        border-color: rgba(226, 192, 132, 0.54);
+      }
     }
 
     /* ============================================================
@@ -4588,7 +4636,7 @@
       syncActiveNav();
     })();
 
-    /* ==== tasteskill 2.5.1 — Quiet Surface Light, Proximity Hairline & Card Loop Restart ==== */
+    /* ==== tasteskill 2.5.1 + Gentle Hover 3D Tilt & Proximity Surface Light ==== */
     (function initQuietMotionAndLight() {
       // Restart card visual loops cleanly from beat 0 on pointer enter (tasteskill motion.md)
       document.querySelectorAll('.service-card').forEach(function (card) {
@@ -4621,6 +4669,56 @@
       var socList = document.getElementById('editorial-social-list');
       if (socList && 'MutationObserver' in window) {
         new MutationObserver(ensureRimGlows).observe(socList, { childList: true });
+      }
+
+      var TILT_SEL = '#hero-id-card, .service-card, .workflow-step, .tilt-card-3d, .bank-card, .stat-item, .editorial-link-row';
+      var tiltMap = new Map();
+      var currentHoveredCard = null;
+      var tiltRaf = 0;
+
+      function getMaxTiltDeg(el) {
+        if (el.id === 'hero-id-card') return 6.0;
+        if (el.classList.contains('bank-card') || el.classList.contains('tilt-card-3d')) return 5.0;
+        if (el.classList.contains('editorial-link-row')) return 2.5;
+        return 3.8;
+      }
+
+      function stepTiltPhysics() {
+        tiltRaf = 0;
+        var hasActive = false;
+        tiltMap.forEach(function (st, el) {
+          st.rx += (st.trx - st.rx) * 0.16;
+          st.ry += (st.try - st.ry) * 0.16;
+          st.lift += (st.tlift - st.lift) * 0.18;
+
+          el.style.setProperty('--rx', st.rx.toFixed(2) + 'deg');
+          el.style.setProperty('--ry', st.ry.toFixed(2) + 'deg');
+          el.style.setProperty('--lift', st.lift.toFixed(2) + 'px');
+
+          var settled = !st.hovered &&
+            Math.abs(st.rx) < 0.03 &&
+            Math.abs(st.ry) < 0.03 &&
+            Math.abs(st.lift) < 0.04;
+
+          if (settled) {
+            el.style.setProperty('--rx', '0deg');
+            el.style.setProperty('--ry', '0deg');
+            el.style.setProperty('--lift', '0px');
+            tiltMap.delete(el);
+          } else {
+            hasActive = true;
+          }
+        });
+
+        if (hasActive) {
+          tiltRaf = requestAnimationFrame(stepTiltPhysics);
+        }
+      }
+
+      function scheduleTilt() {
+        if (!tiltRaf) {
+          tiltRaf = requestAnimationFrame(stepTiltPhysics);
+        }
       }
 
       var mouseX = -9999, mouseY = -9999;
@@ -4660,15 +4758,56 @@
           requestAnimationFrame(updateProximityMesh);
         }
 
-        // Subtle specular surface light on Pass & Payment Cards (zero tilt wobble)
-        var target = e.target.closest && e.target.closest('#hero-id-card, .bank-card');
-        if (!target) return;
-        var r = target.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width;
-        var py = (e.clientY - r.top) / r.height;
-        target.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
-        target.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+        var hit = e.target && e.target.closest ? e.target.closest(TILT_SEL) : null;
+
+        if (currentHoveredCard && currentHoveredCard !== hit) {
+          var prevSt = tiltMap.get(currentHoveredCard);
+          if (prevSt) {
+            prevSt.hovered = false;
+            prevSt.trx = 0;
+            prevSt.try = 0;
+            prevSt.tlift = 0;
+          }
+          currentHoveredCard = null;
+          scheduleTilt();
+        }
+
+        if (hit) {
+          currentHoveredCard = hit;
+          var r = hit.getBoundingClientRect();
+          var px = Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width)));
+          var py = Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)));
+          var maxDeg = getMaxTiltDeg(hit);
+
+          var st = tiltMap.get(hit);
+          if (!st) {
+            st = { rx: 0, ry: 0, lift: 0, trx: 0, try: 0, tlift: 0, hovered: true };
+            tiltMap.set(hit, st);
+          }
+          st.hovered = true;
+          st.try = (px - 0.5) * maxDeg * 2;
+          st.trx = -(py - 0.5) * maxDeg * 2;
+          st.tlift = -2.5;
+
+          hit.style.setProperty('--gx', (px * 100).toFixed(1) + '%');
+          hit.style.setProperty('--gy', (py * 100).toFixed(1) + '%');
+          scheduleTilt();
+        }
       }, { passive: true });
+
+      document.addEventListener('mouseleave', function () {
+        if (currentHoveredCard) {
+          var st = tiltMap.get(currentHoveredCard);
+          if (st) {
+            st.hovered = false;
+            st.trx = 0;
+            st.try = 0;
+            st.tlift = 0;
+          }
+          currentHoveredCard = null;
+          scheduleTilt();
+        }
+      });
     })();
 
     /* ==== Quiet Ambient Starlight Field (Calm, Zero Distracting Meteors) ==== */
